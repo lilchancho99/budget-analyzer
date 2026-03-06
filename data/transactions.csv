@@ -1,0 +1,25 @@
+date,description,amount,category,type
+2024-01-05,Paycheck,3000.00,Income,income
+2024-01-06,Starbucks Coffee,-5.50,Dining,expense
+2024-01-07,Safeway Groceries,-125.30,Groceries,expense
+2024-01-08,Shell Gas Station,-45.00,Transportation,expense
+2024-01-10,Netflix Subscription,-15.99,Entertainment,expense
+2024-01-12,Chipotle,-12.50,Dining,expense
+2024-01-15,Target,-78.40,Shopping,expense
+2024-01-18,Vanguard Roth IRA,-500.00,Investment,investment
+2024-01-20,Rent Payment,-1200.00,Housing,expense
+2024-01-22,Electric Bill,-85.00,Utilities,expense
+2024-01-25,Amazon Purchase,-43.20,Shopping,expense
+2024-01-28,Coffee Shop,-6.00,Dining,expense
+2024-02-05,Paycheck,3000.00,Income,income
+2024-02-07,Whole Foods,-95.80,Groceries,expense
+2024-02-10,Uber Ride,-18.50,Transportation,expense
+2024-02-14,Restaurant Date Night,-87.00,Dining,expense
+2024-02-18,Vanguard Roth IRA,-500.00,Investment,investment
+2024-02-20,Rent Payment,-1200.00,Housing,expense
+2024-02-22,Internet Bill,-65.00,Utilities,expense
+2024-02-25,Target,-52.30,Shopping,expense
+2024-01-15,Transfer to HYSA,-300.00,Emergency Fund,investment
+2024-01-25,Travel Savings Transfer,-150.00,Travel Fund,investment
+2024-02-15,Transfer to HYSA,-300.00,Emergency Fund,investment
+2024-02-28,Travel Savings Transfer,-200.00,Travel Fund,investment
