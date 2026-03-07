@@ -149,24 +149,34 @@ def add_transaction(date, description, amount, category, transaction_type, filep
     """
     import pandas as pd
     from pathlib import Path
+    import csv
     
     try:
-        # Create new transaction as DataFrame
-        new_transaction = pd.DataFrame({
-            'date': [pd.to_datetime(date).strftime('%Y-%m-%d')],
-            'description': [description],
-            'amount': [float(amount)],
-            'category': [category],
-            'type': [transaction_type]
-        })
+        # Sanitize description (remove problematic characters)
+        description = str(description).replace('\n', ' ').replace('\r', ' ').strip()
+        
+        # Format date
+        if isinstance(date, str):
+            date_str = pd.to_datetime(date).strftime('%Y-%m-%d')
+        else:
+            date_str = date.strftime('%Y-%m-%d')
+        
+        # Create new row
+        new_row = [date_str, description, float(amount), category, transaction_type]
         
         # Check if file exists
-        if Path(filepath).exists():
-            # Append to existing file
-            new_transaction.to_csv(filepath, mode='a', header=False, index=False)
-        else:
-            # Create new file with header
-            new_transaction.to_csv(filepath, mode='w', header=True, index=False)
+        file_exists = Path(filepath).exists()
+        
+        # Append to CSV using csv.writer (handles commas properly)
+        with open(filepath, 'a', newline='', encoding='utf-8') as f:
+            writer = csv.writer(f)
+            
+            # Write header if new file
+            if not file_exists:
+                writer.writerow(['date', 'description', 'amount', 'category', 'type'])
+            
+            # Write the new transaction
+            writer.writerow(new_row)
         
         return True
     except Exception as e:
@@ -226,3 +236,4 @@ if __name__ == "__main__":
     jan_transactions = filter_by_month(transactions, 2024, 1)
 
     print(f"Found {len(jan_transactions)} transactions in January 2024")
+
