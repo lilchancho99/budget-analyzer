@@ -276,7 +276,125 @@ try:
         ax2.grid(axis='y', alpha=0.3)
         
         st.pyplot(fig2)
-
+# TAB 6: Add Transaction
+    with tab6:
+        st.header("➕ Add New Transaction")
+        
+        st.markdown("Use this form to manually add transactions to your budget.")
+        
+        with st.form("add_transaction_form"):
+            col1, col2 = st.columns(2)
+            
+            with col1:
+                # Date input
+                transaction_date = st.date_input(
+                    "Date",
+                    value=pd.Timestamp.now(),
+                    help="When did this transaction occur?"
+                )
+                
+                # Description input
+                description = st.text_input(
+                    "Description",
+                    placeholder="e.g., Grocery Store, Coffee Shop",
+                    help="What was this transaction for?"
+                )
+                
+                # Amount input
+                amount = st.number_input(
+                    "Amount ($)",
+                    min_value=0.01,
+                    step=0.01,
+                    help="How much? (Enter positive number, we'll handle the sign)"
+                )
+            
+            with col2:
+                # Type selector
+                transaction_type = st.selectbox(
+                    "Transaction Type",
+                    options=["expense", "income", "investment"],
+                    help="Is this money in or out?"
+                )
+                
+                # Category based on type
+                if transaction_type == "income":
+                    category_options = ["Income", "Bonus", "Freelance", "Other Income"]
+                    default_category = "Income"
+                elif transaction_type == "investment":
+                    category_options = ["Investment", "Emergency Fund", "Travel Fund", "Roth IRA", "401k"]
+                    default_category = "Investment"
+                else:  # expense
+                    category_options = [
+                        "Groceries", "Dining", "Shopping", "Transportation",
+                        "Housing", "Utilities", "Entertainment", "Healthcare",
+                        "Education", "Personal Care", "Other"
+                    ]
+                    default_category = "Other"
+                
+                category = st.selectbox(
+                    "Category",
+                    options=category_options,
+                    index=category_options.index(default_category) if default_category in category_options else 0
+                )
+            
+            # Submit button
+            submitted = st.form_submit_button("💾 Add Transaction", use_container_width=True)
+            
+            if submitted:
+                # Validate inputs
+                if not description:
+                    st.error("❌ Please enter a description")
+                elif amount <= 0:
+                    st.error("❌ Amount must be greater than 0")
+                else:
+                    # Adjust amount based on type (expenses and investments are negative)
+                    if transaction_type in ["expense", "investment"]:
+                        final_amount = -abs(amount)
+                    else:
+                        final_amount = abs(amount)
+                    
+                    # Import the add_transaction function
+                    from load_data import add_transaction
+                    
+                    # Add transaction
+                    success = add_transaction(
+                        date=transaction_date,
+                        description=description,
+                        amount=final_amount,
+                        category=category,
+                        transaction_type=transaction_type
+                    )
+                    
+                    if success:
+                        st.success(f"✅ Transaction added successfully!")
+                        st.balloons()
+                        
+                        # Show what was added
+                        st.info(f"""
+                        **Added:**
+                        - Date: {transaction_date}
+                        - Description: {description}
+                        - Amount: ${abs(final_amount):,.2f}
+                        - Category: {category}
+                        - Type: {transaction_type.title()}
+                        """)
+                        
+                        # Clear cache to show new data
+                        st.cache_data.clear()
+                        
+                        st.warning("💡 Tip: Refresh the page to see updated charts and totals!")
+                    else:
+                        st.error("❌ Failed to add transaction. Please try again.")
+        
+        # Show recent transactions
+        st.divider()
+        st.subheader("📝 Recent Transactions (Last 10)")
+        recent = df.sort_values('date', ascending=False).head(10)
+        display_df = recent[['date', 'description', 'amount', 'category', 'type']].copy()
+        display_df['date'] = display_df['date'].dt.strftime('%Y-%m-%d')
+        display_df['amount'] = display_df['amount'].apply(lambda x: f"${x:,.2f}")
+        st.dataframe(display_df, width='stretch', hide_index=True)
+        
 except FileNotFoundError:
     st.error("❌ No transaction data found! Please upload a transactions.csv file.")
 except Exception as e:
@@ -285,4 +403,5 @@ except Exception as e:
 
 st.divider()
 st.caption("Built with ❤️ using Python, Pandas, and Streamlit")
+
 
