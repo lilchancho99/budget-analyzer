@@ -80,12 +80,13 @@ try:
     st.sidebar.metric("💰 Net Savings", f"${summary['net_cash_flow']:,.2f}")
     st.sidebar.metric("📈 Savings Rate", f"{summary['savings_rate']:.1f}%")
     
-    tab1, tab2, tab3, tab4, tab5 = st.tabs([
+    tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
         "📊 Overview", 
         "💳 Budget Tracking", 
         "🎯 Goals", 
         "💡 Insights",
-        "📈 Charts"
+        "📈 Charts",
+        "➕ Add Transaction"
     ])
     
     with tab1:
@@ -284,3 +285,4 @@ except Exception as e:
 
 st.divider()
 st.caption("Built with ❤️ using Python, Pandas, and Streamlit")
+
